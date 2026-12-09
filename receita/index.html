@@ -60,12 +60,14 @@ main.on{opacity:1;transform:none}
 .it b{font:500 3.3cqw/1.2 'Cormorant Garamond',serif;display:block}
 .it span{font-size:2.05cqw;color:#5a524b;line-height:1.45;display:block;margin-top:.3cqw}
 .it .mt{font:500 1.3cqw/1 Jost,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8f8c93;border:1px solid #cfccd4;padding:.5cqw .8cqw .3cqw;margin-left:1cqw;vertical-align:.5cqw}
+.it span.du{color:#8a8590;font-size:1.85cqw;margin-top:.2cqw}
 .cp{list-style:none;margin:.8cqw 0 .4cqw;padding:0;max-width:62cqw}
 .cp li{display:flex;align-items:baseline;gap:.8cqw;font-size:2.05cqw;line-height:1.5;color:#2e2925}
 .cp li span,.cp li b{display:inline;margin:0;font-size:inherit;color:inherit}
 .cp li u{flex:1;border-bottom:1px dotted #b9b4bd;text-decoration:none;transform:translateY(-.5cqw)}
 .cp li b{font-weight:500;white-space:nowrap;font-family:inherit}
 .cp li.q{font-style:italic;color:#5a524b}
+.cp li.q span{white-space:nowrap}.cp li.q b{white-space:normal;text-align:right}
 .ori{font-size:2.05cqw;line-height:1.5;color:#5a524b;white-space:pre-wrap}
 .sig{bottom:17.4%;left:30%;right:30%;text-align:center}
 .sig .stamp{width:15cqw;height:15cqw;margin:0 auto -1cqw;opacity:.9}
@@ -159,7 +161,7 @@ else{
  $('pac').textContent=d.p||'';$('dt').textContent=d.d||'';
  const G={oral:'Uso oral',topico:'Uso tópico',outro:'Outros cuidados'};let n=0,h='';
  function cp(x){const r=String(x.c||'').split('\n').map(t=>t.trim()).filter(Boolean).map(t=>{const m=t.match(/^(.*?)[\s.:–-]+([\d.,]+\s*(?:%|mg|g|mcg|µg|mL|ml|UI|gotas?)\S*)$/i);return m?`<li><span>${esc(m[1])}</span><u></u><b>${esc(m[2])}</b></li>`:`<li><span>${esc(t)}</span></li>`});const v=String(x.v||'').trim();if(v){const vm=v.match(/^(.*?q\.?\s*s\.?\s*p\.?)\s*(.*)$/i);r.push(vm?`<li class="q"><span>${esc(vm[1])}</span><u></u><b>${esc(vm[2])}</b></li>`:`<li class="q"><span>${esc(v)}</span></li>`)}return r.length?`<ul class="cp">${r.join('')}</ul>`:''}
- for(const g of ['oral','topico','outro']){const L=(d.i||[]).filter(x=>x.u===g&&(x.p||x.q));if(!L.length)continue;h+=`<div class="grp">${G[g]}</div>`+L.map(x=>`<div class="it"><i>${++n}.</i><div><b>${esc(x.p)}${x.m?' <em class="mt">manipular</em>':''}</b>${x.m?cp(x):''}<span>${esc(x.q)}</span></div></div>`).join('')}
+ for(const g of ['oral','topico','outro']){const L=(d.i||[]).filter(x=>x.u===g&&(x.p||x.q));if(!L.length)continue;h+=`<div class="grp">${G[g]}</div>`+L.map(x=>`<div class="it"><i>${++n}.</i><div><b>${esc(x.p)}${x.m?' <em class="mt">manipular</em>':''}</b>${x.m?cp(x):''}<span>${esc(x.q)}</span>${x.d?`<span class="du">Duração do tratamento: ${esc(x.d)}</span>`:''}</div></div>`).join('')}
  if(d.o)h+=`<div class="grp">Orientações</div><div class="ori">${esc(d.o)}</div>`;
  $('rx').innerHTML=h;
  $('stamp').innerHTML=SEAL;
