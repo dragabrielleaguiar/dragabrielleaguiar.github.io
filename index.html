@@ -456,6 +456,17 @@ p{max-width:68ch}
 .fb blockquote p{margin:0;padding:.55em 1em;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 22px -18px rgba(60,60,90,.6);font-family:var(--f-serif);font-size:1.15rem;line-height:1.35}
 .fb figcaption{font-size:.72rem;color:var(--muted);padding-left:4px}
 .fb figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--iri);margin-right:6px;vertical-align:middle}
+.curso .grid{align-items:start}.curso .ph{position:sticky;top:90px}
+.lead2{font-size:1.08rem;color:var(--ink)}
+.mh{font-family:var(--f-sans);font-weight:400;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe);margin:26px 0 10px}
+.pain{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pain li{padding-left:22px;position:relative;font-family:var(--f-serif);font-size:1.15rem;line-height:1.35}.pain li::before{content:"—";position:absolute;left:0;color:var(--taupe)}
+.learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.learn li,.mflow li{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);font-size:.84rem;color:var(--muted);box-shadow:0 10px 24px -22px rgba(60,60,90,.6)}
+.learn b,.mflow b{font-family:var(--f-serif);font-weight:400;font-size:1.12rem;color:var(--ink)}
+.mflow{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mflow li{position:relative;overflow:hidden}.mflow li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--iri)}
+.auth{font-size:.88rem;color:var(--muted);border-left:2px solid;border-image:var(--iri) 1;padding-left:14px}
+.scar{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:6px 0 10px}
+@media(max-width:760px){.learn,.mflow{grid-template-columns:1fr}.curso .ph{position:static}}
 </style>
 </head>
 <body>
@@ -762,23 +773,23 @@ p{max-width:68ch}
         <div class="ph"><img src="img/curso.jpg" alt="Gabrielle Aguiar de pijama cirúrgico azul, sorrindo, durante uma aula prática de limpeza de pele" loading="lazy"></div>
         <div class="txt">
           <span class="label">Mentoria individual · para profissionais</span>
-          <h2>Mentoria em <span class="script">limpeza de pele</span></h2>
-          <p>Sou biomédica com habilitação em Biomedicina Estética, e é isso que me dá base para a limpeza de pele avançada que faço hoje. A prática vem de antes: faço limpeza de pele desde 2021. Na mentoria eu ensino o protocolo que uso no consultório, só para você: avaliação, biossegurança, extração sem marcas e a experiência que faz a paciente voltar. Data marcada no seu ritmo, prática real em modelo e eu ao seu lado do início ao fim.</p>
-          <ul class="inc"><li>Encontro individual presencial, com teoria e prática em modelo</li><li>Kit da aluna: sacola, apostila impressa, caderno, produtos para a prática e mimos</li><li>Fichas de anamnese e termo de consentimento prontos para usar</li><li>30 dias de acompanhamento pelo WhatsApp depois da mentoria</li><li>Certificado</li></ul>
-          <ol class="tl">
-            <li><b>Biomédica esteta</b><span>Habilitação em Biomedicina Estética · CRBM-5 014404 · base da limpeza de pele avançada</span></li>
-            <li><b>Desde 2021</b><span>Limpeza de pele na prática desde a primeira formação em estética</span></li>
-            <li><b>Professora</b><span>Aulas práticas e demonstrações para turmas de estética · formação pedagógica</span></li>
-            <li><b>Palestrante</b><span>Palestras sobre pele, cuidado e carreira na estética</span></li>
-            <li><b>Autora</b><span>Ensaio de abertura da coletânea <em>Magia Negra</em> (2026)</span></li>
-            <li><b>Empreendedora</b><span>Sócia do ORA Coworking de Saúde, em Porto Alegre</span></li>
-          </ol>
+          <h2>A limpeza de pele que faz a paciente <span class="script">voltar</span></h2>
+          <p class="lead2">Uma mentoria só sua, com uma biomédica esteta, para você dominar a limpeza de pele avançada: extração sem marcas, conforto do início ao fim e uma experiência que a paciente sente que vale cada centavo.</p>
+          <h3 class="mh">É para você que</h3>
+          <ul class="pain"><li>já faz limpeza de pele, mas a pele fica marcada ou vermelha demais no fim</li><li>fez curso em turma grande e ninguém olhou de perto a sua mão</li><li>quer cobrar mais e ver a paciente agendar a próxima antes de ir embora</li></ul>
+          <h3 class="mh">Você sai dominando</h3>
+          <ol class="learn"><li><b>Avaliação que vende</b>anamnese e leitura de pele que mostram à paciente por que ela precisa do tratamento</li><li><b>Extração sem marcas</b>comedões abertos e fechados, milium e pele acneica, com a pressão e o ângulo certos</li><li><b>Biossegurança de consultório</b>bancada, descarte e higienização no padrão da biomedicina</li><li><b>Protocolo para cada pele</b>oleosa, acneica, sensível e madura, com os ativos certos em cada etapa</li><li><b>Experiência premium</b>os detalhes de conforto, pós e home care que fazem a paciente indicar você</li><li><b>Preço e retorno</b>quanto cobrar, intervalo entre sessões e como fidelizar</li></ol>
+          <h3 class="mh">Como funciona</h3>
+          <ol class="mflow"><li><b>1 · Conversa antes</b>entendo o seu nível e o que você quer melhorar</li><li><b>2 · Dia de mentoria</b>teoria e prática em 2 modelos, comigo ao seu lado o tempo todo</li><li><b>3 · 30 dias comigo</b>você me manda os seus atendimentos e eu ajusto pelo WhatsApp</li></ol>
+          <ul class="inc"><li>Kit da aluna: sacola, apostila impressa, caderno, produtos para a prática e mimos</li><li>Fichas de anamnese e termo de consentimento prontos para usar</li><li>Certificado</li></ul>
+          <p class="auth"><b>Quem ensina:</b> Dra. Gabrielle Aguiar, biomédica com habilitação em Biomedicina Estética (CRBM-5 014404), formação pedagógica e limpeza de pele na prática desde 2021. Professora e palestrante.</p>
           <div class="fb">
             <span class="fbh">Recebido no WhatsApp · limpeza de pele</span>
             <figure><blockquote><p>Adorei de verdade a limpeza!</p></blockquote><figcaption>Adriana · paciente</figcaption></figure>
             <figure><blockquote><p>Minha mãe AMOU a limpeza de pele.</p><p>Falou que foi top. Maravilhosa.</p><p>Falou que tu é muito cuidadosa.</p></blockquote><figcaption>Giovana · filha de paciente</figcaption></figure>
           </div>
-          <div class="links"><a class="btn" href="https://api.whatsapp.com/send?phone=5551983330719&amp;text=Oi%2C%20Dra.!%20Quero%20saber%20sobre%20a%20mentoria%20individual%20em%20limpeza%20de%20pele." target="_blank" rel="noopener">Quero a minha mentoria <span class="ar">→</span></a><a class="btn line" href="#avaliacoes">Ver avaliações de pacientes</a></div>
+          <p class="scar">Poucas vagas por mês, porque na mentoria é só você e eu.</p>
+          <div class="links"><a class="btn" href="https://api.whatsapp.com/send?phone=5551983330719&amp;text=Oi%2C%20Dra.!%20Quero%20saber%20sobre%20a%20mentoria%20individual%20em%20limpeza%20de%20pele." target="_blank" rel="noopener">Quero minha vaga na mentoria <span class="ar">→</span></a><a class="btn line" href="#avaliacoes">Ver avaliações de pacientes</a></div>
         </div>
       </div>
     </div>
