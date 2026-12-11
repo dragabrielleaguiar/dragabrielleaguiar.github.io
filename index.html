@@ -131,6 +131,28 @@ section{padding-block:96px}
 .vip ul{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .vip .emb{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .quiz.alt{background:var(--cream)}
+.game{background:var(--stone)}
+.gm{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+@media (max-width:760px){.gm{grid-template-columns:1fr}}
+.ws{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));box-sizing:border-box;width:100%;gap:3px;background:var(--white);border:1px solid var(--line);padding:clamp(8px,2vw,16px);user-select:none;-webkit-user-select:none;touch-action:none}
+.ws span{aspect-ratio:1;min-width:0;display:grid;place-items:center;font-family:var(--f-serif);font-size:clamp(.95rem,2.6vw,1.3rem);color:var(--ink);cursor:pointer;border-radius:50%;transition:background .15s,color .15s}
+.ws span.sel{background:var(--taupe);color:#fff}
+.ws span.ok{background:var(--ink);color:#F6F3EE}
+.gside{display:grid;gap:16px}
+.gside .tm{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.gside .tm b{font-family:var(--f-serif);font-size:1.6rem;letter-spacing:0;color:var(--ink);font-weight:400;margin-left:.4em}
+.wl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wl li{border:1px solid var(--line);padding:.3em .9em;font-family:var(--f-serif);font-style:italic;font-size:1.02rem;background:var(--white)}
+.wl li.ok{text-decoration:line-through;color:var(--muted);border-color:transparent;background:transparent}
+.gside .hint{font-size:.8rem;color:var(--muted)}
+.gwin{display:none;grid-column:1/-1;text-align:center;background:var(--ink);color:#F6F3EE;padding:clamp(26px,5vw,48px);gap:14px;justify-items:center}
+.gwin.on{display:grid}
+.gwin .t{font-family:var(--f-script);font-size:3rem;line-height:1;color:#cfc6bc}
+.gwin p{color:#cfc6bc;max-width:48ch;font-size:.92rem;margin:0}
+.gwin .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gwin .redo{all:unset;cursor:pointer;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#cfc6bc;text-decoration:underline;text-underline-offset:4px}
+.gwin .btn.line{color:#F6F3EE;border-color:#F6F3EE}
+
 .vip li{border:1px solid #6d645c;padding:.35em .95em;font-family:var(--f-serif);font-style:italic;font-size:1rem}
 /* curso */
 .curso .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
@@ -269,6 +291,7 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
       <a href="#servicos">Serviços</a>
       <a href="#pele">Sua pele</a>
       <a href="#corpo">Seu corpo</a>
+      <a href="#jogo">Jogo</a>
       <a href="#vip">La Réserve</a>
       <a href="#curso">Curso</a>
       <a href="#filosofia">Filosofia</a>
@@ -382,6 +405,34 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
         <p>Cinco perguntas, um minuto. No fim, você vê o caminho que mais combina com o seu objetivo e pode me mandar o resultado para a gente conversar.</p>
       </div>
       <div class="qz" id="qzc" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="game" id="jogo">
+    <div class="wrap">
+      <div class="center-head">
+        <span class="label">Jogo · caça-palavras</span>
+        <h2>Encontre o seu <span class="script">brilho</span></h2>
+        <p>Dez palavras do universo do cuidado estão escondidas aqui, na horizontal, na vertical e na diagonal. Arraste o dedo (ou clique na primeira e na última letra) para marcar. Quanto mais rápido, melhor.</p>
+      </div>
+      <div class="gm">
+        <div class="ws" id="ws" aria-label="Caça-palavras"></div>
+        <div class="gside">
+          <span class="tm">Seu tempo <b id="gt">0:00</b></span>
+          <ul class="wl" id="wl"></ul>
+          <p class="hint">Dica: algumas palavras estão de trás para frente.</p>
+        </div>
+        <div class="gwin" id="gwin" aria-live="polite">
+          <span class="label" style="color:#cfc6bc">Você completou</span>
+          <span class="t">Parabéns!</span>
+          <p>Você encontrou as 10 palavras em <b id="gtf"></b>. Me manda o seu tempo no WhatsApp: as mais rápidas podem receber uma condição especial na revitalização facial ✨</p>
+          <div class="acts">
+            <a class="btn inv" id="gwa" href="#" target="_blank" rel="noopener">Contar para a Dra. <span class="ar">→</span></a>
+            <a class="btn line" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve</a>
+          </div>
+          <button type="button" class="redo" id="gre">Jogar de novo</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -577,6 +628,49 @@ const RC={
  e:['Estrias em foco','As estrias são cicatrizes da pele, e a resposta depende da cor e do tempo delas. Quanto mais cedo, melhor o resultado, mas as antigas também melhoram.',['Tratamento de estrias com estímulo de colágeno','Sessões espaçadas para a pele se regenerar','Hidratação intensa e protetor solar na área','Avaliação para ver o tipo e a idade das estrias']]};
 quiz('qzc',QC,RC,(c,a)=>{const m=Math.max(...Object.values(c));return a.find(k=>c[k]===m)},t=>`Oi, Dra.! Fiz o teste corporal no seu site e deu: ${t}. Quero saber qual o melhor tratamento para mim.`);
 })();
+
+(function(){
+const W=['COLAGENO','VICO','HIDRATACAO','SKINBOOSTER','AUTOESTIMA','PROTETOR','ESSENCIA','BRILHO','GLUTEO','CUIDADO'];
+const SHOW={COLAGENO:'Colágeno',VICO:'Viço',HIDRATACAO:'Hidratação',SKINBOOSTER:'Skinbooster',AUTOESTIMA:'Autoestima',PROTETOR:'Protetor',ESSENCIA:'Essência',BRILHO:'Brilho',GLUTEO:'Glúteo',CUIDADO:'Cuidado'};
+const N=12,D=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]];
+const ws=document.getElementById('ws'),wl=document.getElementById('wl'),gt=document.getElementById('gt'),win=document.getElementById('gwin');
+let G,P,found,t0,tick,a=null,cells=[];
+function build(){
+ for(let tries=0;tries<200;tries++){G=Array.from({length:N},()=>Array(N).fill(''));P={};let ok=true;
+  for(const w of [...W].sort((x,y)=>y.length-x.length)){let placed=false;
+   for(let k=0;k<400&&!placed;k++){const d=D[Math.random()*(w.length>9?2:D.length)|0];const r=Math.random()*N|0,c=Math.random()*N|0;
+    const er=r+d[0]*(w.length-1),ec=c+d[1]*(w.length-1);if(er<0||er>=N||ec<0||ec>=N)continue;
+    let fit=true;for(let i=0;i<w.length;i++){const x=G[r+d[0]*i][c+d[1]*i];if(x&&x!==w[i]){fit=false;break}}
+    if(!fit)continue;for(let i=0;i<w.length;i++)G[r+d[0]*i][c+d[1]*i]=w[i];P[w]=[r,c,er,ec];placed=true}
+   if(!placed){ok=false;break}}
+  if(ok)break}
+ const L='AEIOURSTLNCMDBPGVH';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!G[r][c])G[r][c]=L[Math.random()*L.length|0];
+ ws.innerHTML='';cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=document.createElement('span');s.textContent=G[r][c];s.dataset.r=r;s.dataset.c=c;ws.appendChild(s);cells.push(s)}
+ wl.innerHTML=W.map(w=>`<li data-w="${w}">${SHOW[w]}</li>`).join('');
+ found=new Set();t0=null;clearInterval(tick);gt.textContent='0:00';win.classList.remove('on');ws.style.display='';}
+const fmt=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
+function start(){if(t0)return;t0=Date.now();tick=setInterval(()=>gt.textContent=fmt((Date.now()-t0)/1000|0),500)}
+function line(r1,c1,r2,c2){const dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),n=Math.max(Math.abs(r2-r1),Math.abs(c2-c1));
+ if(!(r1===r2||c1===c2||Math.abs(r2-r1)===Math.abs(c2-c1)))return null;const o=[];for(let i=0;i<=n;i++)o.push([r1+dr*i,c1+dc*i]);return o}
+const cell=(r,c)=>cells[r*N+c];
+function paint(path){cells.forEach(x=>x.classList.remove('sel'));(path||[]).forEach(([r,c])=>cell(r,c).classList.add('sel'))}
+function check(path){if(!path)return;const w=path.map(([r,c])=>G[r][c]).join(''),rw=[...w].reverse().join('');
+ const hit=W.find(x=>!found.has(x)&&(x===w||x===rw));if(!hit)return;
+ const [r1,c1,r2,c2]=P[hit],ends=[path[0],path[path.length-1]].map(String);if(!(ends.includes(String([r1,c1]))&&ends.includes(String([r2,c2]))))return;
+ found.add(hit);path.forEach(([r,c])=>cell(r,c).classList.add('ok'));wl.querySelector(`[data-w="${hit}"]`).classList.add('ok');
+ if(found.size===W.length)done()}
+function done(){clearInterval(tick);const s=(Date.now()-t0)/1000|0,f=fmt(s);document.getElementById('gtf').textContent=f.replace(':','min ')+'s';
+ document.getElementById('gwa').href='https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(`Oi, Dra.! Completei o caça-palavras do seu site em ${f} ✨ Quero saber se ganhei uma condição especial na revitalização!`);
+ win.classList.add('on');win.scrollIntoView({behavior:'smooth',block:'center'})}
+const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.parentNode===ws?[+t.dataset.r,+t.dataset.c]:null};
+let moved=false;
+ws.addEventListener('pointerdown',e=>{const p=at(e);if(!p)return;start();moved=false;
+ if(a&&!(a[0]===p[0]&&a[1]===p[1])){const path=line(a[0],a[1],p[0],p[1]);paint(null);check(path);a=null;return}
+ a=p;paint([p]);ws.setPointerCapture(e.pointerId)});
+ws.addEventListener('pointermove',e=>{if(!a||!e.buttons&&e.pointerType==='mouse')return;const p=at(e);if(!p)return;if(p[0]!==a[0]||p[1]!==a[1])moved=true;paint(line(a[0],a[1],p[0],p[1])||[a])});
+ws.addEventListener('pointerup',e=>{if(!a)return;const p=at(e);if(moved&&p){const path=line(a[0],a[1],p[0],p[1]);paint(null);check(path);a=null}});
+document.getElementById('gre').addEventListener('click',()=>{build();ws.scrollIntoView({behavior:'smooth',block:'center'})});
+build();})();
 </script>
 </body>
 </html>
