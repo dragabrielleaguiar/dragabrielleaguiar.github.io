@@ -129,6 +129,8 @@ section{padding-block:96px}
 .vip h2 .script{display:block;font-size:1.25em;color:#cfc6bc}
 .vip p{color:#cfc6bc;font-size:.92rem;max-width:46ch}
 .vip ul{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vip .emb{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.quiz.alt{background:var(--cream)}
 .vip li{border:1px solid #6d645c;padding:.35em .95em;font-family:var(--f-serif);font-style:italic;font-size:1rem}
 /* curso */
 .curso .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
@@ -266,7 +268,8 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
     <nav aria-label="Seções">
       <a href="#servicos">Serviços</a>
       <a href="#pele">Sua pele</a>
-      <a href="#vip">Lista VIP</a>
+      <a href="#corpo">Seu corpo</a>
+      <a href="#vip">La Réserve</a>
       <a href="#curso">Curso</a>
       <a href="#filosofia">Filosofia</a>
       <a href="#abordagem">Formação</a>
@@ -321,7 +324,7 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
       </div>
       <div class="services">
         <article class="svc">
-          <div class="ph"><img src="img/s-estetica.jpg" alt="Seringas de preenchimento alinhadas sobre bancada branca" loading="lazy"></div>
+          <div class="ph"><img src="img/s-estetica.jpg" alt="Dra. Gabrielle Aguiar de jaleco branco, ao lado da maca no consultório" loading="lazy"></div>
           <h3>Estética</h3>
           <span class="meta">Facial &amp; corporal</span>
           <p>Para quem quer se olhar no espelho e se reconhecer, só que mais radiante. Avaliação individual, plano feito para a sua pele e resultados naturais, com a segurança da biomedicina.</p>
@@ -371,14 +374,26 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
     </div>
   </section>
 
+  <section class="quiz alt" id="corpo">
+    <div class="wrap">
+      <div class="center-head">
+        <span class="label">Teste rápido · corporal</span>
+        <h2>Descubra o seu <span class="script">cuidado corporal</span></h2>
+        <p>Cinco perguntas, um minuto. No fim, você vê o caminho que mais combina com o seu objetivo e pode me mandar o resultado para a gente conversar.</p>
+      </div>
+      <div class="qz" id="qzc" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="vip" id="vip">
     <div class="wrap">
       <div class="in">
-        <span class="label">Lista VIP</span>
-        <h2>Primeiro <span class="script">para você</span></h2>
-        <p>Datas especiais, vagas limitadas e novidades chegam antes para quem está na lista. Tudo pelo WhatsApp, sem excesso de mensagens.</p>
-        <ul><li>Acesso antecipado</li><li>Vagas exclusivas</li><li>Condições especiais</li><li>Eventos de skincare</li></ul>
-        <a class="btn inv" id="vipBtn" href="https://api.whatsapp.com/send?phone=5551983330719&amp;text=Oi%2C%20Dra.!%20Quero%20entrar%20na%20Lista%20VIP%20%F0%9F%A4%8D" target="_blank" rel="noopener">Entrar para a Lista VIP <span class="ar">→</span></a>
+        <img class="emb" src="img/la-reserve.jpg" alt="Emblema La Réserve com monograma GA e lacre dourado" loading="lazy">
+        <span class="label">Grupo VIP</span>
+        <h2>La Réserve <span class="script">primeiro para você</span></h2>
+        <p>Um círculo de mulheres que escolheram se cuidar. Condições especiais, novidades e agenda em primeira mão chegam antes por aqui, direto no WhatsApp e sem excesso de mensagens.</p>
+        <ul><li>Agenda em primeira mão</li><li>Condições especiais</li><li>Experiências exclusivas</li><li>Eventos de skincare</li></ul>
+        <a class="btn inv" id="vipBtn" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve <span class="ar">→</span></a>
       </div>
     </div>
   </section>
@@ -495,7 +510,7 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
   <section class="contact" id="contato">
     <div class="wrap">
       <div class="grid">
-        <div class="ph"><img src="img/s-contato.jpg" alt="Gabrielle Aguiar de terno branco, olhando para o lado" loading="lazy"></div>
+        <div class="ph"><img src="img/s-contato.jpg" alt="Dra. Gabrielle Aguiar de jaleco, sorrindo, sentada à mesa do consultório" loading="lazy"></div>
         <div class="txt">
           <span class="label">Contato</span>
           <h2>Vamos conversar?</h2>
@@ -540,14 +555,28 @@ const R={
  s:['Pele seca','A sua pele produz pouca oleosidade e perde água com facilidade. Viço, conforto e prevenção de linhas finas começam pela hidratação.',['Limpeza cremosa, sem espuma agressiva','Hidratação reforçada de manhã e à noite','Protetor solar hidratante','Skinbooster e revitalização para devolver o viço']],
  n:['Pele equilibrada','Sorte a sua! A pele está em equilíbrio. O foco agora é manter: proteção, prevenção e um ritual simples, feito todos os dias.',['Limpeza suave e hidratante leve','Antioxidante pela manhã','Protetor solar diário, sem exceção','Revitalização facial para manter o viço']],
  x:['Pele sensível','A sua pele reage com facilidade. Menos é mais: poucos produtos, fórmulas calmantes e nenhum ativo forte sem avaliação.',['Produtos sem fragrância e com poucos ingredientes','Hidratante reparador de barreira','Protetor solar mineral','Avaliação antes de qualquer ácido ou procedimento']]};
-const el=document.getElementById('qz');let i=0,a=[];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function quiz(id,Q,R,pick,msgf){const el=document.getElementById(id);let i=0,a=[];
 function q(){const [t,o]=Q[i];el.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><span class="step">Pergunta ${i+1} de ${Q.length}</span><h3>${esc(t)}</h3><div class="opts">${o.map(([x,k])=>`<button type="button" data-k="${k}">${esc(x)}</button>`).join('')}</div>`;}
-function res(){const c={};a.forEach(k=>c[k]=(c[k]||0)+1);let k=c.x?'x':Object.keys(c).filter(k=>k!=='x').sort((p,r)=>c[r]-c[p])[0];if(k!=='x'&&c.o&&c.s&&!c.m&&c.o===c.s)k='m';
- const [t,d,l]=R[k],msg=encodeURIComponent(`Oi, Dra.! Fiz o teste no seu site e deu: ${t}. Quero montar o meu ritual de cuidados.`);
+function res(){const c={};a.forEach(k=>c[k]=(c[k]||0)+1);const k=pick(c,a);
+ const [t,d,l]=R[k],msg=encodeURIComponent(msgf(t));
  el.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><span class="step">O seu resultado</span><span class="t">${t}</span><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><a class="btn" href="https://api.whatsapp.com/send?phone=5551983330719&text=${msg}" target="_blank" rel="noopener">Enviar resultado para a Dra. <span class="ar">→</span></a><button type="button" class="redo">Refazer o teste</button></div><p class="note">Este teste é um primeiro direcionamento e não substitui a avaliação presencial.</p></div>`;}
 el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('redo')){i=0;a=[];q();return}if(b.dataset.k){a.push(b.dataset.k);i++;i<Q.length?q():res()}});
-q();})();
+q();}
+quiz('qz',Q,R,c=>{let k=c.x?'x':Object.keys(c).filter(k=>k!=='x').sort((p,r)=>c[r]-c[p])[0];if(k!=='x'&&c.o&&c.s&&!c.m&&c.o===c.s)k='m';return k},t=>`Oi, Dra.! Fiz o teste no seu site e deu: ${t}. Quero montar o meu ritual de cuidados.`);
+const QC=[
+ ['Qual região do corpo mais chama a sua atenção hoje?',[['Glúteos','g'],['Coxas e culote','c'],['Abdômen e flancos','l'],['Quadril, seios ou braços, por causa das marquinhas','e']]],
+ ['O que você mais gostaria de mudar?',[['Mais volume e projeção no bumbum','g'],['Uma pele mais lisinha, sem os furinhos','c'],['Reduzir medidas em uma área específica','l'],['Suavizar riscos e marcas na pele','e']]],
+ ['Quando você aperta de leve a pele da coxa ou do bumbum, o que aparece?',[['Pele um pouco mole, sem firmeza','g'],['Furinhos, tipo casca de laranja','c'],['Mais volume de gordura do que eu gostaria','l'],['Riscos brancos ou arroxeados','e']]],
+ ['Como está a sua rotina de treino?',[['Treino glúteo e quero potencializar o resultado','g'],['Me exercito, mas a pele não acompanha','c'],['Treino, mas a gordura localizada não sai','l'],['Treino ou não, as marcas continuam lá','e']]],
+ ['Qual frase mais combina com você?',[['Quero um bumbum mais firme e empinado','g'],['Quero as pernas com a pele uniforme','c'],['Quero me sentir mais leve nas roupas','l'],['Quero ficar à vontade de biquíni, sem me preocupar com as marquinhas','e']]]];
+const RC={
+ g:['Glúteo em foco','O seu objetivo é volume, projeção e firmeza. O melhor resultado vem da soma do treino com estímulo de colágeno e firmeza na região, num plano feito por etapas.',['Glúteo Max: firmeza e projeção, em sessões semanais','Pump Glúteo: efeito de volume para potencializar o treino','Treino de glúteo e proteína em dia para manter o resultado','Avaliação para definir o número de sessões']],
+ c:['Celulite em foco','O incômodo principal é a textura da pele, aqueles furinhos que nem sempre saem com treino. Circulação, firmeza e regularidade fazem toda a diferença.',['Tratamento de celulite com protocolo combinado','Intradermoterapia para ação direto na área','Hidratação e movimento todos os dias','Sessões regulares para um resultado que se mantém']],
+ l:['Gordura localizada em foco','Aquela área que não responde ao treino tem tratamento próprio. A ideia é ajudar o corpo a reduzir medidas onde ele mais resiste.',['Intradermoterapia na área que incomoda','Plano de sessões com reavaliação de medidas','Alimentação e treino como base do resultado','Avaliação para escolher o melhor protocolo']],
+ e:['Estrias em foco','As estrias são cicatrizes da pele, e a resposta depende da cor e do tempo delas. Quanto mais cedo, melhor o resultado, mas as antigas também melhoram.',['Tratamento de estrias com estímulo de colágeno','Sessões espaçadas para a pele se regenerar','Hidratação intensa e protetor solar na área','Avaliação para ver o tipo e a idade das estrias']]};
+quiz('qzc',QC,RC,(c,a)=>{const m=Math.max(...Object.values(c));return a.find(k=>c[k]===m)},t=>`Oi, Dra.! Fiz o teste corporal no seu site e deu: ${t}. Quero saber qual o melhor tratamento para mim.`);
+})();
 </script>
 </body>
 </html>
