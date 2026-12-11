@@ -425,7 +425,7 @@ footer .fine{justify-self:end;text-align:right;font-size:.66rem;letter-spacing:.
         <div class="gwin" id="gwin" aria-live="polite">
           <span class="label" style="color:#cfc6bc">Você completou</span>
           <span class="t">Parabéns!</span>
-          <p>Você encontrou as 10 palavras em <b id="gtf"></b>. Me manda o seu tempo no WhatsApp: as mais rápidas podem receber uma condição especial na revitalização facial ✨</p>
+          <p>Você encontrou as 10 palavras em <b id="gtf"></b>. Me chama no WhatsApp contando que você terminou o jogo e descubra o que você ganhou ✨</p>
           <div class="acts">
             <a class="btn inv" id="gwa" href="#" target="_blank" rel="noopener">Contar para a Dra. <span class="ar">→</span></a>
             <a class="btn line" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve</a>
@@ -660,7 +660,7 @@ function check(path){if(!path)return;const w=path.map(([r,c])=>G[r][c]).join('')
  found.add(hit);path.forEach(([r,c])=>cell(r,c).classList.add('ok'));wl.querySelector(`[data-w="${hit}"]`).classList.add('ok');
  if(found.size===W.length)done()}
 function done(){clearInterval(tick);const s=(Date.now()-t0)/1000|0,f=fmt(s);document.getElementById('gtf').textContent=f.replace(':','min ')+'s';
- document.getElementById('gwa').href='https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(`Oi, Dra.! Completei o caça-palavras do seu site em ${f} ✨ Quero saber se ganhei uma condição especial na revitalização!`);
+ document.getElementById('gwa').href='https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(`Oi, Dra.! Completei o caça-palavras do seu site em ${f} ✨ Terminei o jogo! Quero saber o que eu ganhei 🤍`);
  win.classList.add('on');win.scrollIntoView({behavior:'smooth',block:'center'})}
 const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.parentNode===ws?[+t.dataset.r,+t.dataset.c]:null};
 let moved=false;
