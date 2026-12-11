@@ -467,6 +467,17 @@ p{max-width:68ch}
 .auth{font-size:.88rem;color:var(--muted);border-left:2px solid;border-image:var(--iri) 1;padding-left:14px}
 .scar{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:6px 0 10px}
 @media(max-width:760px){.learn,.mflow{grid-template-columns:1fr}.curso .ph{position:static}}
+
+/* fix: descendentes da letra cursiva (g, p) nao cortarem com background-clip */
+.center-head h2 .script,.hero h1 .script,h2 .script{display:inline-block;padding:0 .14em .38em .06em;margin-bottom:-.38em;line-height:1.15;overflow:visible}
+/* La Reserve: marrom quente */
+.vip{background:radial-gradient(70% 55% at 50% 12%,rgba(201,150,98,.28),transparent 70%),linear-gradient(170deg,#4a2f22 0%,#3a241a 45%,#26170f 100%);color:#f6ece2}
+.vip h2 .script{display:block;color:#e6c9a4;background:none;-webkit-text-fill-color:#e6c9a4}
+.vip p{color:#e8d8c6}
+.vip li{border-color:rgba(230,201,164,.45);color:#f3e4d2;border-radius:99px;background:rgba(255,240,220,.05)}
+.vip .label{background:rgba(255,240,220,.1)!important;color:#ecd3b0!important}
+.vip .label::before{background:linear-gradient(90deg,#c99662,#f3dcb8,#c99662)}
+.vip .emb{box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px rgba(230,201,164,.35)}
 </style>
 </head>
 <body>
