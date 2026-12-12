@@ -712,7 +712,7 @@ nav a{white-space:nowrap}
             <span class="label" style="color:#cfc6bc">Entre no ranking</span>
             <input type="text" id="gname" maxlength="24" placeholder="Seu nome" required>
             <label><input type="checkbox" id="gok" required> Autorizo mostrar meu primeiro nome e a inicial do sobrenome no ranking do site.</label>
-            <button class="btn inv" type="submit">Enviar meu tempo para o ranking</button>
+            <button class="btn inv" type="submit">Salvar meu tempo no ranking</button>
             <p class="ok" id="gmsg" hidden></p>
           </form>
           <a class="btn line" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve</a>
@@ -984,7 +984,9 @@ ws.addEventListener('pointermove',e=>{if(!a||!e.buttons&&e.pointerType==='mouse'
 ws.addEventListener('pointerup',e=>{if(!a)return;const p=at(e);if(moved&&p){const path=line(a[0],a[1],p[0],p[1]);paint(null);check(path);a=null}});
 document.getElementById('gre').addEventListener('click',()=>{build();ws.scrollIntoView({behavior:'smooth',block:'center'})});
 /* ranking: Google Formulário + planilha publicada (configurar abaixo) */
-const RANK={form:'',fName:'',fTime:'',csv:'https://docs.google.com/spreadsheets/d/1X7ulphFHfmsa3GKr2Ijn6JGSmBosNH1XaIosn6-P588/gviz/tq?tqx=out:csv'};
+const RANK={form:'https://docs.google.com/forms/d/e/1FAIpQLSdkJFTxuayQHaEecUNWYc1QgCDhYh15p4ah7vczoOnUlJlcVg/formResponse',fName:'entry.1536017552',fTime:'entry.1197474959',
+ csv:['https://docs.google.com/spreadsheets/d/1UoWFhAS_UW1FopHFwGWZlsA0FlJyFHU3zk-R5hJidWU/gviz/tq?tqx=out:csv&tq='+encodeURIComponent('select A,C,B'),
+      'https://docs.google.com/spreadsheets/d/1X7ulphFHfmsa3GKr2Ijn6JGSmBosNH1XaIosn6-P588/gviz/tq?tqx=out:csv']};
 let last=0;
 const LS='ga_rank_v1';
 function getLocal(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
@@ -993,8 +995,8 @@ function showMe(){const a=getLocal();document.getElementById('rkme').textContent
 const short=n=>{const p=String(n).trim().replace(/\s+/g,' ').split(' ').filter(Boolean);if(!p.length)return'';const c=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();return p.length>1?`${c(p[0])} ${p[p.length-1][0].toUpperCase()}.`:c(p[0])};
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseCSV(t){const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(v);v=''}else if(ch=='\n'){r.push(v);rows.push(r);r=[];v=''}else if(ch!='\r')v+=ch}if(v||r.length){r.push(v);rows.push(r)}return rows}
-async function loadRank(){const ol=document.getElementById('rkl');showMe();if(!RANK.csv)return;
- try{const t=await (await fetch(RANK.csv+(RANK.csv.includes('?')?'&':'?')+'t='+Date.now())).text();const rows=parseCSV(t).slice(1);const best={};
+async function loadRank(){const ol=document.getElementById('rkl');showMe();const srcs=[].concat(RANK.csv||[]);if(!srcs.length)return;
+ try{const best={};let rows=[];for(const u of srcs){try{const t=await (await fetch(u+'&t='+Date.now())).text();rows=rows.concat(parseCSV(t).slice(1))}catch(e){}}
   rows.forEach(r=>{const n=short(r[1]||''),sec=parseInt(r[2],10);if(!n||!(sec>=20&&sec<3600))return;const k=n.toLowerCase();if(!(k in best)||sec<best[k].s)best[k]={n,s:sec}});
   const top=Object.values(best).sort((a,b)=>a.s-b.s).slice(0,10);
   if(top.length)ol.innerHTML=top.map(x=>`<li><span>${escH(x.n)}</span><b>${fmt(x.s)}</b></li>`).join('')}catch(e){}}
