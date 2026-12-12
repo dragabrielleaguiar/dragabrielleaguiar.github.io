@@ -704,17 +704,18 @@ nav a{white-space:nowrap}
           <span class="label" style="color:#cfc6bc">Você completou</span>
           <span class="t">Parabéns!</span>
           <p>Você encontrou as 10 palavras em <b id="gtf"></b> e <b>ganhou um brinde</b> 🎁 Me chama no WhatsApp para saber o que você ganhou ✨</p>
-          <div class="acts">
-            <a class="btn inv" id="gwa" href="#" target="_blank" rel="noopener">Resgatar meu brinde <span class="ar">→</span></a>
-            <button type="button" class="btn line" id="gsh">Desafiar uma amiga</button>
-          </div>
           <form id="gform" autocomplete="off">
-            <span class="label" style="color:#cfc6bc">Entre no ranking</span>
+            <span class="label" style="color:#cfc6bc">1 · Seu nome no ranking</span>
             <input type="text" id="gname" maxlength="24" placeholder="Seu nome" required>
             <label><input type="checkbox" id="gok" required> Autorizo mostrar meu primeiro nome e a inicial do sobrenome no ranking do site.</label>
             <button class="btn inv" type="submit">Salvar meu tempo no ranking</button>
             <p class="ok" id="gmsg" hidden></p>
           </form>
+          <span class="label" style="color:#cfc6bc">2 · Pegue o seu presente</span>
+          <div class="acts">
+            <a class="btn inv" id="gwa" href="#" target="_blank" rel="noopener">Resgatar meu brinde <span class="ar">→</span></a>
+            <button type="button" class="btn line" id="gsh">Desafiar uma amiga</button>
+          </div>
           <a class="btn line" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve</a>
           <button type="button" class="redo" id="gre">Jogar de novo</button>
         </div>
@@ -1006,6 +1007,8 @@ document.getElementById('gform').addEventListener('submit',async e=>{e.preventDe
   m.textContent='Tempo salvo! O ranking atualiza em alguns minutos ✨';setTimeout(loadRank,4000)}
  else{saveLocal(last);const txt=`Oi, Dra.! Sou ${n.slice(0,40)} e completei o caça-palavras em ${fmt(last)} ⏱️ Quero entrar no ranking de Natal!`;window.open('https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(txt),'_blank','noopener');m.textContent='Quase lá! Envie a mensagem no WhatsApp e seu nome entra no ranking assim que a Dra. confirmar ✨'}
  m.hidden=false;e.target.querySelector('button[type=submit]').disabled=true;setTimeout(()=>e.target.querySelector('button[type=submit]').disabled=false,3000)});
+let rankSent=false;document.getElementById('gform').addEventListener('submit',()=>{rankSent=true},true);
+document.getElementById('gwa').addEventListener('click',()=>{const f=document.getElementById('gform');if(!rankSent&&document.getElementById('gname').value.trim()&&document.getElementById('gok').checked)f.requestSubmit()});
 document.getElementById('gsh').addEventListener('click',()=>{const nm=document.getElementById('gname').value.trim();const url=refLink(nm,'jogo');
  const text=`Fiz o caça-palavras da Dra. Gabrielle em ${fmt(last)} 😏 Consegue me bater? Quem completa ganha um brinde 🎁`;share(text,url)});
 loadRank();
