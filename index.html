@@ -712,7 +712,7 @@ nav a{white-space:nowrap}
             <span class="label" style="color:#cfc6bc">Entre no ranking</span>
             <input type="text" id="gname" maxlength="24" placeholder="Seu nome" required>
             <label><input type="checkbox" id="gok" required> Autorizo mostrar meu primeiro nome e a inicial do sobrenome no ranking do site.</label>
-            <button class="btn inv" type="submit">Salvar meu tempo</button>
+            <button class="btn inv" type="submit">Enviar meu tempo para o ranking</button>
             <p class="ok" id="gmsg" hidden></p>
           </form>
           <a class="btn line" href="https://chat.whatsapp.com/J4uG4rC1u27HUHWlxG9j3b" target="_blank" rel="noopener">Entrar na La Réserve</a>
@@ -984,7 +984,7 @@ ws.addEventListener('pointermove',e=>{if(!a||!e.buttons&&e.pointerType==='mouse'
 ws.addEventListener('pointerup',e=>{if(!a)return;const p=at(e);if(moved&&p){const path=line(a[0],a[1],p[0],p[1]);paint(null);check(path);a=null}});
 document.getElementById('gre').addEventListener('click',()=>{build();ws.scrollIntoView({behavior:'smooth',block:'center'})});
 /* ranking: Google Formulário + planilha publicada (configurar abaixo) */
-const RANK={form:'',fName:'',fTime:'',csv:''};
+const RANK={form:'',fName:'',fTime:'',csv:'https://docs.google.com/spreadsheets/d/1X7ulphFHfmsa3GKr2Ijn6JGSmBosNH1XaIosn6-P588/gviz/tq?tqx=out:csv'};
 let last=0;
 const LS='ga_rank_v1';
 function getLocal(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
@@ -1002,7 +1002,7 @@ document.getElementById('gform').addEventListener('submit',async e=>{e.preventDe
  if(!n||!document.getElementById('gok').checked)return;
  if(RANK.form){try{const b=new URLSearchParams();b.append(RANK.fName,n.slice(0,24));b.append(RANK.fTime,String(last));await fetch(RANK.form,{method:'POST',mode:'no-cors',body:b})}catch(err){}
   m.textContent='Tempo salvo! O ranking atualiza em alguns minutos ✨';setTimeout(loadRank,4000)}
- else{const ol=document.getElementById('rkl');ol.innerHTML=`<li><span>${escH(short(n))}</span><b>${fmt(last)}</b></li>`;m.textContent='Tempo salvo neste aparelho ✨'}
+ else{saveLocal(last);const txt=`Oi, Dra.! Sou ${n.slice(0,40)} e completei o caça-palavras em ${fmt(last)} ⏱️ Quero entrar no ranking de Natal!`;window.open('https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(txt),'_blank','noopener');m.textContent='Quase lá! Envie a mensagem no WhatsApp e seu nome entra no ranking assim que a Dra. confirmar ✨'}
  m.hidden=false;e.target.querySelector('button[type=submit]').disabled=true;setTimeout(()=>e.target.querySelector('button[type=submit]').disabled=false,3000)});
 document.getElementById('gsh').addEventListener('click',()=>{const nm=document.getElementById('gname').value.trim();const url=refLink(nm,'jogo');
  const text=`Fiz o caça-palavras da Dra. Gabrielle em ${fmt(last)} 😏 Consegue me bater? Quem completa ganha um brinde 🎁`;share(text,url)});
