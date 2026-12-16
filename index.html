@@ -1078,7 +1078,7 @@ function draw(){if(!img.complete)return;x.clearRect(0,0,1584,993);x.drawImage(im
 img.onload=draw;(document.fonts?document.fonts.load('62px "Allura"').then(draw):Promise.resolve()).catch(()=>{});
 document.getElementById('pform').addEventListener('input',draw);document.getElementById('pform').addEventListener('change',draw);
 const PRICES={'Limpeza de pele + revitalização':200,'Intradermoterapia':300,'Limpeza + PDRN':500,'Preenchimento labial':800,'Pele + Toxina':1000,'Lips & Toxina':1400,'Glúteo Max':1400,'Pump Glúteo':1600,'Bioestimulador de colágeno':1600};
-const HANDLE='';
+const HANDLE='ora-coworking';
 function waMsg(extra){return 'Oi, Dra.! Quero um cartão presente de Boas Festas 🎁\n\nPresente: '+exp()+'\nPara: '+$('ppara').value.trim()+'\nDe: '+$('pde').value.trim()+($('pmsg').value.trim()?'\nMensagem: '+$('pmsg').value.trim():'')+'\nCódigo: '+code+'\nValidade: '+val+(extra||'')}
 function openWA(t){window.open('https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(t),'_blank')}
 document.getElementById('pform').addEventListener('submit',async e=>{e.preventDefault();
