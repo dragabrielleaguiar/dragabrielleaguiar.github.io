@@ -595,9 +595,9 @@ nav a{white-space:nowrap}
   <section class="gift" id="presente">
     <div class="wrap">
       <div class="center-head">
-        <span class="label">Cartão presente · Boas Festas</span>
-        <h2>O presente que ela <span class="script">vai amar</span></h2>
-        <p>Monte o cartão aqui mesmo: escolha o valor do presente, escreva o nome dela e a sua mensagem. Você vê o cartão pronto na hora e finaliza comigo pelo WhatsApp. Condição especial de presente para cartões adquiridos até 31/12.</p>
+        <span class="label">Cartão presente</span>
+        <h2>Presente que é <span class="script">cuidado</span></h2>
+        <p>Monte o cartão aqui mesmo: escolha o valor do presente, escreva o nome dela e a sua mensagem. Você vê o cartão pronto na hora. Para aniversário, datas especiais, agradecimento ou só porque sim. E vale presentear a si mesma também.</p>
       </div>
       <div class="gwrap">
         <div class="gprev"><canvas id="pcv" width="1584" height="993" aria-label="Prévia do cartão presente"></canvas><small id="pcode"></small></div>
@@ -1079,7 +1079,7 @@ img.onload=draw;(document.fonts?document.fonts.load('62px "Allura"').then(draw):
 document.getElementById('pform').addEventListener('input',draw);document.getElementById('pform').addEventListener('change',draw);
 const PRICES={'Limpeza de pele + revitalização':200,'Intradermoterapia':300,'Limpeza + PDRN':500,'Preenchimento labial':800,'Pele + Toxina':1000,'Lips & Toxina':1400,'Glúteo Max':1400,'Pump Glúteo':1600,'Bioestimulador de colágeno':1600};
 const HANDLE='ora-coworking';
-function waMsg(extra){return 'Oi, Dra.! Quero um cartão presente de Boas Festas 🎁\n\nPresente: '+exp()+'\nPara: '+$('ppara').value.trim()+'\nDe: '+$('pde').value.trim()+($('pmsg').value.trim()?'\nMensagem: '+$('pmsg').value.trim():'')+'\nCódigo: '+code+'\nValidade: '+val+(extra||'')}
+function waMsg(extra){return 'Oi, Dra.! Quero um cartão presente 🎁\n\nPresente: '+exp()+'\nPara: '+$('ppara').value.trim()+'\nDe: '+$('pde').value.trim()+($('pmsg').value.trim()?'\nMensagem: '+$('pmsg').value.trim():'')+'\nCódigo: '+code+'\nValidade: '+val+(extra||'')}
 function openWA(t){window.open('https://api.whatsapp.com/send?phone=5551983330719&text='+encodeURIComponent(t),'_blank')}
 document.getElementById('pform').addEventListener('submit',async e=>{e.preventDefault();
  const p=PRICES[exp()];
