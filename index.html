@@ -1069,8 +1069,8 @@ function fit(t,max,size,fam){let s=size;x.font=s+'px '+fam;while(x.measureText(t
 function draw(){if(!img.complete)return;x.clearRect(0,0,1584,993);x.drawImage(img,0,0,1584,993);x.fillStyle='#4a4440';x.textBaseline='alphabetic';
  const S='"Allura",cursive';
  const put=(t,X,Y,max,sz)=>{if(!t)return;fit(t,max,sz,S);x.fillText(t,X,Y)};
- put($('ppara').value.trim(),245,446,680,62);put($('pde').value.trim(),200,512,730,62);put(exp()==='Outro valor'?'Experiência à sua escolha':exp(),390,596,630,56);
- put($('pmsg').value.trim(),125,679,900,50);put(val,330,759,680,52);
+ put($('ppara').value.trim(),245,448,680,84);put($('pde').value.trim(),200,514,730,80);put(exp()==='Outro valor'?'Experiência à sua escolha':exp(),390,598,630,74);
+ put($('pmsg').value.trim(),125,681,900,66);put(val,330,761,680,66);
  x.font='500 18px "Jost",sans-serif';x.fillStyle='#8a8079';x.fillText('Nº '+code,125,915);
  if(!isEmit()){x.save();x.globalAlpha=.10;x.translate(792,500);x.rotate(-.35);x.font='600 120px "Jost",sans-serif';x.textAlign='center';x.fillStyle='#000';x.fillText('PRÉVIA',0,40);x.restore()}
  $('pcode').textContent='Código do cartão: '+code+' · válido até '+val;
