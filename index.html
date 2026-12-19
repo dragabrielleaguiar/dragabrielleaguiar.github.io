@@ -489,7 +489,8 @@ p{max-width:68ch}
 .rc img{width:100%;height:auto;border-radius:20px;box-shadow:0 30px 60px -36px rgba(60,60,90,.5);outline:1.5px solid rgba(227,220,251,.9);outline-offset:-1.5px}
 .rc .fb{margin:0}
 nav a{white-space:nowrap}
-.gift{background:linear-gradient(180deg,#F6F6F9,#fff)}.gopts{display:grid;gap:10px}@media(min-width:600px){.gopts{grid-template-columns:1fr 1fr}}.gopt{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(190,160,110,.35);text-decoration:none;color:var(--ink);transition:box-shadow .3s,transform .3s}.gopt:hover{box-shadow:0 14px 30px -20px rgba(120,84,52,.5);transform:translateY(-2px)}.gopt b{font-family:var(--f-serif);font-weight:500;font-size:1.25rem}.gopt span{font-size:.88rem;color:var(--muted)}.gopt i{font-style:normal;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#9A7448;margin-top:4px}.gwrap{display:grid;gap:26px;max-width:1080px;margin:0 auto;align-items:start}@media(min-width:900px){.gwrap{grid-template-columns:1.15fr 1fr}.gprev{position:sticky;top:90px}}.gprev canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -34px rgba(70,60,50,.5);display:block}.gprev small{display:block;text-align:center;margin-top:10px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.gform{display:grid;gap:10px}.gstep{margin:8px 0 0;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#9A7448}.gopt{cursor:pointer;position:relative}.gopt em{font-style:normal;font-family:var(--f-serif);font-size:1.5rem;color:#9A7448;line-height:1}.gopt input{position:absolute;opacity:0}.gopt:has(input:checked){border-color:#9A7448;box-shadow:0 0 0 1px #9A7448 inset;background:#fff}.gf{display:grid;gap:4px}.gf span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.gf input{font:inherit;font-size:1rem;padding:.75em 1em;border-radius:12px;border:1px solid rgba(190,160,110,.45);background:rgba(255,255,255,.8);color:var(--ink)}.gf input:focus{outline:none;border-color:#9A7448}.gbtn{margin-top:6px;width:100%}.gdl{width:100%}.gdl[hidden]{display:none}.gok{margin:8px 0 0;padding:12px 16px;border-radius:12px;background:#f3efe7;color:#6b5236;font-size:.95rem}.gok[hidden],.gbtn[hidden]{display:none}</style>
+.gift{background:linear-gradient(180deg,#F6F6F9,#fff)}.gopts{display:grid;gap:10px}@media(min-width:600px){.gopts{grid-template-columns:1fr 1fr}}.gopt{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(190,160,110,.35);text-decoration:none;color:var(--ink);transition:box-shadow .3s,transform .3s}.gopt:hover{box-shadow:0 14px 30px -20px rgba(120,84,52,.5);transform:translateY(-2px)}.gopt b{font-family:var(--f-serif);font-weight:500;font-size:1.25rem}.gopt span{font-size:.88rem;color:var(--muted)}.gopt i{font-style:normal;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#9A7448;margin-top:4px}.gwrap{display:grid;gap:26px;max-width:1080px;margin:0 auto;align-items:start}@media(min-width:900px){.gwrap{grid-template-columns:1.15fr 1fr}.gprev{position:sticky;top:90px}}.gprev canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -34px rgba(70,60,50,.5);display:block}.gprev small{display:block;text-align:center;margin-top:10px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.gform{display:grid;gap:10px}.gstep{margin:8px 0 0;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#9A7448}.gopt{cursor:pointer;position:relative}.gopt em{font-style:normal;font-family:var(--f-serif);font-size:1.5rem;color:#9A7448;line-height:1}.gopt input{position:absolute;opacity:0}.gopt:has(input:checked){border-color:#9A7448;box-shadow:0 0 0 1px #9A7448 inset;background:#fff}.gf{display:grid;gap:4px}.gf span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.gf input{font:inherit;font-size:1rem;padding:.75em 1em;border-radius:12px;border:1px solid rgba(190,160,110,.45);background:rgba(255,255,255,.8);color:var(--ink)}.gf input:focus{outline:none;border-color:#9A7448}.gbtn{margin-top:6px;width:100%}.gdl{width:100%}.gdl[hidden]{display:none}.gok{margin:8px 0 0;padding:12px 16px;border-radius:12px;background:#f3efe7;color:#6b5236;font-size:.95rem}.gok[hidden],.gbtn[hidden]{display:none}
+.gimg{font-size:.78rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;justify-self:start}.gimg[hidden]{display:none}</style>
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -614,8 +615,8 @@ nav a{white-space:nowrap}
           <label class="gf"><span>Mensagem (opcional)</span><input id="pmsg" maxlength="48" placeholder="Ex.: Você merece esse cuidado!"></label>
           <p class="gstep">3 · Finalize</p>
           <button class="btn gbtn" type="submit" id="ppay">Pagar com Pix ou cartão <span class="ar">→</span></button>
-          <p class="gok" id="pok" hidden>Pagamento confirmado! Seu cartão está pronto. Baixe abaixo e envie para quem vai receber 🤍</p>
-          <a class="btn line gdl" id="pdl" href="#" download="cartao-presente.png" hidden>Baixar cartão</a>
+          <p class="gok" id="pok" hidden>Pagamento confirmado! Seu cartão está pronto. Baixe o PDF e envie para quem vai receber: ele tem um botão para agendar direto comigo 🤍</p>
+          <a class="btn line gdl" id="pdl" href="#" hidden>Baixar cartão (PDF)</a><a class="gimg" id="pimg" href="#" download="cartao-presente.png" hidden>ou baixar só a imagem</a>
           <p class="pnote" style="text-align:left;margin:10px 0 0">Pagamento seguro pela InfinitePay, no Pix ou no cartão em até 12x. Depois de pagar, você volta para cá e baixa o cartão pronto. O cartão vale por 6 meses e começa com uma avaliação.</p>
         </form>
       </div>
@@ -1079,7 +1080,38 @@ function draw(){if(!img.complete)return;x.clearRect(0,0,1584,993);x.drawImage(im
  x.font='500 18px "Jost",sans-serif';x.fillStyle='#8a8079';x.fillText('Nº '+code,125,915);
  if(!isEmit()){x.save();x.globalAlpha=.10;x.translate(792,500);x.rotate(-.35);x.font='600 120px "Jost",sans-serif';x.textAlign='center';x.fillStyle='#000';x.fillText('PRÉVIA',0,40);x.restore()}
  $('pcode').textContent='Código do cartão: '+code+' · válido até '+val;
- if(isEmit()){const a=$('pdl');a.hidden=false;a.href=cv.toDataURL('image/png');a.download='cartao-presente-'+($('ppara').value.trim()||'presente').replace(/\s+/g,'-')+'.png'}}
+ if(isEmit()){$('pdl').hidden=false;const a=$('pimg');a.hidden=false;a.href=cv.toDataURL('image/png');a.download='cartao-presente-'+fname()+'.png'}}
+function fname(){return ($('ppara').value.trim()||'presente').replace(/\s+/g,'-')}
+function loadPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+function page2(para,ex,links){const c=document.createElement('canvas');c.width=1584;c.height=993;const g=c.getContext('2d');
+ g.fillStyle='#faf9f7';g.fillRect(0,0,1584,993);g.strokeStyle='#c9c6cb';g.lineWidth=1.6;g.strokeRect(36,36,1512,921);g.textBaseline='alphabetic';
+ const ct=(t,y,font,col,sp)=>{g.font=font;g.fillStyle=col;if(!sp){g.textAlign='center';g.fillText(t,792,y);g.textAlign='left';return}
+  let w=0;for(const ch of t)w+=g.measureText(ch).width;w+=sp*(t.length-1);let X=792-w/2;for(const ch of t){g.fillText(ch,X,y);X+=g.measureText(ch).width+sp}};
+ const INK='#3d3a3c',SOFT='#8a8489',CG='"Cormorant Garamond",serif',J='"Jost",sans-serif';
+ ct('CARTÃO PRESENTE · Nº '+code,124,'400 18px '+J,SOFT,5);
+ const first=(para||'').split(' ')[0];ct(first?first+',':'Para você,',224,'88px "Allura",cursive',INK);
+ ct('este presente é todo seu.',300,'italic 400 44px '+CG,INK);
+ g.font='500 26px '+CG;let sub=ex;ct(sub,356,'500 26px '+CG,SOFT);
+ links.forEach((l,i)=>{const X=190+i*412,Y=444,W=380,H=80;g.beginPath();g.roundRect?g.roundRect(X,Y,W,H,40):g.rect(X,Y,W,H);
+  if(i===0){g.fillStyle='#3a3633';g.fill()}else{g.strokeStyle=INK;g.lineWidth=1.6;g.stroke()}
+  g.font='400 19px '+J;const t=l[0].toUpperCase();let w=0;for(const ch of t)w+=g.measureText(ch).width;w+=3.2*(t.length-1);let xx=X+(W-w)/2;
+  g.fillStyle=i===0?'#fff':INK;for(const ch of t){g.fillText(ch,xx,Y+50);xx+=g.measureText(ch).width+3.2}});
+ ct('Toque nos botões acima',592,'italic 400 26px '+CG,SOFT);
+ g.strokeStyle='#c9c6cb';g.lineWidth=1.6;g.beginPath();g.moveTo(712,628);g.lineTo(872,628);g.stroke();
+ ct('Válido até '+val+' · Agendamento pelo WhatsApp (51) 98333-0719',684,'300 19px '+J,SOFT);
+ ct('ORA Coworking de Saúde · Bourbon Teresópolis · R. Cel. Aparício Borges, 250 · Porto Alegre/RS',716,'300 19px '+J,SOFT);
+ ct('Dra. Gabrielle Aguiar · Biomédica · CRBM-5 014404',913,'italic 400 22px '+CG,SOFT);
+ return c.toDataURL('image/jpeg',.92)}
+document.getElementById('pdl').addEventListener('click',async e=>{e.preventDefault();const b=e.currentTarget,t=b.textContent;b.textContent='Gerando PDF…';
+ try{await loadPDF();draw();const para=$('ppara').value.trim(),ex=exp()==='Outro valor'?'Experiência à sua escolha':exp();
+  const msg='Oi, Dra.! Sou '+(para||'')+' e ganhei o cartão presente '+code+' ('+ex+'). Quero agendar! 🎁';
+  const links=[['Agendar meu horário','https://wa.me/5551983330719?text='+encodeURIComponent(msg)],['Como chegar','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Dra. Gabrielle Aguiar, R. Cel. Aparício Borges, 250, Porto Alegre')],['Conhecer o site','https://dragabrielleaguiar.com.br']];
+  const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:[792,496.5]});
+  pdf.setProperties({title:'Cartão Presente'+(para?' · '+para:''),author:'Dra. Gabrielle Aguiar'});
+  pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,792,496.5);pdf.addPage([792,496.5],'landscape');
+  pdf.addImage(page2(para,ex,links),'JPEG',0,0,792,496.5);links.forEach((l,i)=>pdf.link(95+i*206,222,190,40,{url:l[1]}));
+  pdf.save('Cartao-Presente-'+fname()+'.pdf')}catch(_){alert('Não consegui gerar o PDF agora. Baixe a imagem abaixo.')}
+ b.textContent=t});
 img.onload=draw;(document.fonts?document.fonts.load('62px "Allura"').then(draw):Promise.resolve()).catch(()=>{});
 document.getElementById('pform').addEventListener('input',draw);document.getElementById('pform').addEventListener('change',draw);
 const PRICES={'Limpeza de pele + revitalização':200,'Intradermoterapia':300,'Limpeza + PDRN':500,'Preenchimento labial':800,'Pele + Toxina':1000,'Lips & Toxina':1400,'Glúteo Max':1400,'Pump Glúteo':1600,'Bioestimulador de colágeno':1600};
